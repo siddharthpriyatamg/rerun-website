@@ -1,0 +1,698 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RERUN — Reusable Food Delivery (Steel & Glass Dabbas)</title>
+  <meta name="description" content="RERUN eliminates single-use plastics from food delivery using food-grade steel & glass containers with deposit-based returns. Culture-first. Compliance-first.">
+  <meta name="theme-color" content="#065F46">
+  <!-- Open Graph -->
+  <meta property="og:title" content="RERUN — Reusable Food Delivery">
+  <meta property="og:description" content="Bringing back the steel dabba tradition for a modern, circular city. Mission 2030: Zero plastic in food delivery.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1624362409238-f8c2f5a8d453?q=80&w=1200&auto=format&fit=crop">
+  <meta property="og:url" content="https://rerun.example">
+  <link rel="icon" href="data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3e%3crect width='128' height='128' rx='24' fill='%23065F46'/%3e%3ctext x='50%25' y='58%25' dominant-baseline='middle' text-anchor='middle' font-size='68' font-family='Arial' fill='white'%3eR%3c/text%3e%3c/svg%3e">
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,700;1,9..144,700&family=Manrope:wght@300;400;600;700;800&family=Noto+Serif+Telugu:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --emerald-900:#064e3b;
+      --emerald-800:#065f46;
+      --emerald-700:#047857;
+      --emerald-600:#059669;
+      --emerald-50:#ecfdf5;
+      --stone-900:#0c0a09;
+      --stone-700:#44403c;
+      --stone-600:#57534e;
+      --stone-500:#78716c;
+      --stone-300:#d6d3d1;
+      --stone-200:#e7e5e4;
+      --stone-50:#fafaf9;
+      --radius-2xl: 18px;
+      --shadow-1: 0 10px 25px rgba(0,0,0,.08);
+      --font-serif: 'Fraunces', ui-serif, Georgia, serif;
+      --font-sans: 'Manrope', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans', sans-serif;
+      --font-telugu:'Noto Serif Telugu', serif;
+    }
+    html,body{margin:0;padding:0}
+    body{font-family:var(--font-sans); color:var(--stone-900); background:var(--stone-50)}
+    .serif{font-family:var(--font-serif)}
+    .telugu{font-family:var(--font-telugu)}
+    .container{max-width:1152px; padding:0 20px; margin:0 auto}
+    .btn{display:inline-block; padding:12px 18px; border-radius:16px; font-weight:700; text-decoration:none; cursor:pointer; transition:.2s all}
+    .btn-primary{background:var(--emerald-700); color:white}
+    .btn-primary:hover{background:var(--emerald-800)}
+    .btn-outline{border:1px solid var(--stone-300); color:var(--stone-900); background:white}
+    .btn-outline:hover{border-color:#9ca3af}
+    .card{background:white; border:1px solid var(--stone-200); border-radius:var(--radius-2xl); box-shadow:var(--shadow-1)}
+    .muted{color:var(--stone-600)}
+    .pill{display:inline-block; padding:4px 10px; background:#10b9811a; border:1px solid #10b98155; color:#047857; border-radius:999px; font-weight:700; font-size:12px}
+    header.nav{position:sticky; top:0; z-index:40; backdrop-filter: blur(6px); background:rgba(250,250,249,.85); border-bottom:1px solid var(--stone-200)}
+    header.nav .inner{display:flex; align-items:center; justify-content:space-between; padding:10px 0}
+    nav a, nav button{font-size:14px; margin-left:22px; background:none; border:none; cursor:pointer; color:inherit}
+    nav a:hover, nav button:hover{color:var(--emerald-700)}
+    section{padding:90px 0}
+    .hero{position:relative; overflow:hidden; background:radial-gradient(800px 800px at 70% -10%, #10B98122, transparent)}
+    .grid{display:grid; gap:24px}
+    .grid-cols-2{grid-template-columns:1fr}
+    .grid-cols-3{grid-template-columns:1fr}
+    .grid-cols-4{grid-template-columns:1fr}
+    .kpi{display:grid; grid-template-columns:repeat(3, 1fr); gap:16px; text-align:center}
+    .kpi .val{font-size:28px; font-weight:900; color:var(--emerald-700)}
+    .kpi .lab{font-size:12px; color:var(--stone-600)}
+    .badge{position:absolute; left:-16px; top:-16px; height:44px; width:44px; display:grid; place-items:center; background:var(--emerald-700); color:white; border-radius:14px; font-weight:900; box-shadow:var(--shadow-1)}
+    .footer{border-top:1px solid var(--stone-200); background:var(--stone-50)}
+    /* Responsive */
+    @media(min-width:900px){
+      .grid-cols-2{grid-template-columns:repeat(2, 1fr)}
+      .grid-cols-3{grid-template-columns:repeat(3, 1fr)}
+      .grid-cols-4{grid-template-columns:repeat(4, 1fr)}
+    }
+    /* View toggling */
+    [data-view]{display:none}
+    [data-view].active{display:block}
+    /* Tables */
+    table{border-collapse:collapse; width:100%}
+    th, td{padding:12px 16px; border-top:1px solid var(--stone-200); text-align:left; font-size:14px}
+    thead th{background:#f5f5f4; border-top:none; font-weight:800}
+    /* Inputs */
+    label{font-size:13px; font-weight:700}
+    input, select, textarea{width:100%; padding:10px 12px; border:1px solid var(--stone-300); border-radius:12px; font-family:inherit; font-size:14px}
+    input:focus, select:focus, textarea:focus{outline:none; border-color:#10b981; box-shadow:0 0 0 2px #10b98133}
+    .success{border:1px solid #86efac; background:#f0fdf4; color:#14532d; padding:12px 14px; border-radius:12px}
+    .danger{border:1px solid #fecaca; background:#fef2f2; color:#7f1d1d; padding:12px 14px; border-radius:12px}
+    .subtitle{letter-spacing:.08em; text-transform:uppercase; font-weight:800; color:#047857; font-size:12px}
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <div class="container inner">
+      <div style="display:flex; align-items:center; gap:12px; cursor:pointer" onclick="goView('site')">
+        <div style="height:36px;width:36px;border-radius:14px; background:#047857; color:white; display:grid; place-items:center; font-weight:900">R</div>
+        <div>
+          <div style="font-weight:900; letter-spacing:-.02em">RERUN</div>
+          <div class="muted" style="font-size:12px; margin-top:-4px">Reusable. Respectful. Reliable.</div>
+        </div>
+      </div>
+      <nav>
+        <a href="#story" onclick="goView('site')">Our Story</a>
+        <a href="#model" onclick="goView('site')">How It Works</a>
+        <a href="#impact" onclick="goView('site')">Impact</a>
+        <a href="#compliance" onclick="goView('site')">Compliance</a>
+        <a href="#team" onclick="goView('site')">Team</a>
+        <a href="#support" onclick="goView('site')">Support</a>
+        <button onclick="goView('login')" style="font-weight:800; color:#047857">Vendor Login</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- SITE VIEW -->
+  <main class="active" data-view="site" id="view-site">
+    <section id="home" class="hero">
+      <div class="container grid grid-cols-2" style="align-items:center">
+        <div>
+          <div class="subtitle">Mission 2030 · Zero Plastic in Food Delivery</div>
+          <h1 class="serif" style="font-size:42px; line-height:1.05; margin:10px 0 0">
+            Bringing back the <span style="color:#047857">steel dabba</span>—a timeless Indian ritual for a modern, circular city.
+          </h1>
+          <p style="margin-top:18px; font-size:18px; color:var(--stone-700)">
+            We are a reuse logistics platform for food delivery. Your meal arrives in freshly sanitised, food‑grade steel & glass containers,
+            tracked and returned with a simple deposit. No single‑use plastic. No guilt. Just a graceful give‑and‑take the way our grandparents practiced hospitality.
+          </p>
+          <p class="telugu muted" style="margin-top:8px">మన పాత డబ్బా పద్ధతి, కొత్త ప్రపంచానికి – తిరిగి.</p>
+          <div style="margin-top:20px; display:flex; gap:10px; flex-wrap:wrap">
+            <a href="#request" class="btn btn-primary" onclick="goView('site')">Request Service</a>
+            <a href="#model" class="btn btn-outline" onclick="goView('site')">See How It Works</a>
+            <a class="btn btn-outline" onclick="goView('login')">Vendor Login</a>
+          </div>
+          <div class="muted" style="font-size:12px; margin-top:10px">*Reusable containers conform to BIS & FSSAI packaging hygiene guidance; details below.</div>
+        </div>
+        <div>
+          <div class="card" style="border-radius:24px; overflow:hidden">
+            <img src="https://images.unsplash.com/photo-1624362409238-f8c2f5a8d453?q=80&w=1600&auto=format&fit=crop" alt="Steel tiffin dabbas neatly stacked" style="width:100%; height:360px; object-fit:cover">
+          </div>
+          <div class="card" style="position:relative; margin-top:-24px; width:max-content; background:rgba(255,255,255,.9); backdrop-filter: blur(6px); padding:14px 18px">
+            <div style="font-size:12px; color:var(--stone-600); text-transform:uppercase; letter-spacing:.06em">Pilot KPI Snapshot</div>
+            <div class="kpi" style="margin-top:8px">
+              <div><div class="val">95%</div><div class="lab">48h returns</div></div>
+              <div><div class="val">≤0.5%</div><div class="lab">Hygiene NC</div></div>
+              <div><div class="val">25+</div><div class="lab">Use cycles</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="story">
+      <div class="container">
+        <h2 class="serif" style="font-size:38px; margin:0">Our Story • తిరిగి వాడుక</h2>
+        <p style="margin-top:18px; font-size:18px; color:var(--stone-700)">
+          We grew up in households where a steel <em>dabba</em> wasn’t just a container—it was a promise. You take food to a neighbour,
+          and it comes back with something sweet. Exchange builds community. Somewhere along the way, single‑use plastics replaced
+          reciprocity with waste. RERUN is our effort to restore that balance.
+        </p>
+        <div class="grid grid-cols-3" style="margin-top:24px">
+          <div class="card" style="padding:18px">
+            <div style="font-weight:900; color:#047857; font-size:20px">Roots</div>
+            <p class="muted">Inspired by India’s tiffin culture and dabbawalas, we anchor reuse in what people already understand and trust.</p>
+          </div>
+          <div class="card" style="padding:18px">
+            <div style="font-weight:900; color:#047857; font-size:20px">Respect</div>
+            <p class="muted">Respect for food, for workers, and for future generations—through safe, dignified, and traceable reuse.</p>
+          </div>
+          <div class="card" style="padding:18px">
+            <div style="font-weight:900; color:#047857; font-size:20px">Return</div>
+            <p class="muted">A simple deposit makes returns effortless. Containers come home; resources stay in the loop.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="model" style="background:linear-gradient(180deg, #fafaf9 0%, #ecfdf5 100%)">
+      <div class="container">
+        <h2 class="serif" style="font-size:38px; margin:0">How it works</h2>
+        <div class="grid grid-cols-4" style="margin-top:18px">
+          <div class="card" style="padding:18px; position:relative">
+            <div class="badge">1</div>
+            <div style="font-weight:900">Order & Opt‑in</div>
+            <p class="muted">Choose “RERUN Reusable” at checkout on partner apps or directly with us.</p>
+          </div>
+          <div class="card" style="padding:18px; position:relative">
+            <div class="badge">2</div>
+            <div style="font-weight:900">Deposit, not waste</div>
+            <p class="muted">A small refundable deposit is held—nudging timely returns, not penalties.</p>
+          </div>
+          <div class="card" style="padding:18px; position:relative">
+            <div class="badge">3</div>
+            <div style="font-weight:900">Hygiene assured</div>
+            <p class="muted">Containers are washed, sanitised & ATP‑swab checked as per FSSAI Schedule‑4 FSMS.</p>
+          </div>
+          <div class="card" style="padding:18px; position:relative">
+            <div class="badge">4</div>
+            <div style="font-weight:900">Return anywhere</div>
+            <p class="muted">Scan to return at your door, office kiosk, or apartment drop‑point. Instant refund.</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2" style="margin-top:24px; align-items:center">
+          <img class="card" src="https://images.unsplash.com/photo-1629654299481-0f6f73b910f0?q=80&w=1600&auto=format&fit=crop" alt="Sterilisation line" style="height:320px; object-fit:cover; border-radius:24px">
+          <div>
+            <h3 class="serif" style="font-size:28px; margin:0">Compliance‑first logistics</h3>
+            <ul class="muted" style="margin-top:10px; padding-left:18px">
+              <li><strong>FSSAI:</strong> Packaging Regs 2018 + Schedule‑4 FSMS hygiene SOPs, audits and CAPA logs.</li>
+              <li><strong>BIS materials:</strong> Stainless steel to IS 5522; food‑contact glass with hydrolytic resistance.</li>
+              <li><strong>EPR‑ready:</strong> If any plastic components (seals/liners) exist, we register/report on CPCB EPR portal.</li>
+              <li><strong>Privacy:</strong> RFID/app data minimised & DPDP‑compliant; consented, encrypted, time‑bound retention.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="impact">
+      <div class="container">
+        <h2 class="serif" style="font-size:38px; margin:0">Why this matters</h2>
+        <div class="grid grid-cols-3" style="margin-top:18px">
+          <div class="card" style="padding:18px; text-align:center">
+            <div style="font-size:36px; font-weight:900; color:#047857">≈36%</div>
+            <div class="muted">Of all plastics are used in packaging</div>
+            <div class="muted" style="font-size:12px">Source: UNEP</div>
+          </div>
+          <div class="card" style="padding:18px; text-align:center">
+            <div style="font-size:36px; font-weight:900; color:#047857">≈85%</div>
+            <div class="muted">Of plastic packaging becomes mismanaged waste</div>
+            <div class="muted" style="font-size:12px">Source: UNEP</div>
+          </div>
+          <div class="card" style="padding:18px; text-align:center">
+            <div style="font-size:28px; font-weight:900; color:#047857">Top share</div>
+            <div class="muted">Take‑away food & drink items dominate aquatic litter</div>
+            <div class="muted" style="font-size:12px">Source: Nature Sustainability</div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2" style="margin-top:18px">
+          <div class="card" style="padding:18px; background:linear-gradient(135deg,#ecfdf5,white)">
+            <div style="font-weight:900">India at a glance</div>
+            <p class="muted">India generates ~4–4.1 million tonnes of plastic waste annually (govt. data), with packaging as the largest end‑use. Reuse logistics for food delivery is a high‑leverage intervention to curb single‑use packaging.</p>
+            <ul class="muted" style="padding-left:18px">
+              <li>Policy push: SUP bans & EPR targets; restaurants seek credible alternatives.</li>
+              <li>Indian pilots (e.g., InfinityBox) show returns and hygiene can scale.</li>
+            </ul>
+            <div class="muted" style="font-size:12px">Sources: CPCB/PIB, TERI; InfinityBox public case notes.</div>
+          </div>
+          <div class="card" style="overflow:hidden">
+            <img src="https://images.unsplash.com/photo-1606144042614-b2417e99c31a?q=80&w=1600&auto=format&fit=crop" alt="Ocean & steel containers" style="height:240px; width:100%; object-fit:cover">
+            <div style="padding:16px">
+              <div style="font-weight:900">From disposables to deposits</div>
+              <p class="muted" style="margin:8px 0 0">A small, refundable deposit outperforms punitive fines. It nudges timely returns and keeps containers in the loop.</p>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top:18px">
+          <h3 class="serif" style="font-size:26px; margin:0">Ecosystem we learn from</h3>
+          <div class="grid grid-cols-3" style="margin-top:12px">
+            <a class="card" href="https://loopstore.com/" target="_blank" rel="noreferrer" style="padding:16px; text-decoration:none; color:inherit">Loop (TerraCycle)</a>
+            <a class="card" href="https://infinitybox.in/" target="_blank" rel="noreferrer" style="padding:16px; text-decoration:none; color:inherit">InfinityBox (India)</a>
+            <a class="card" href="https://www.zomato.com/blog/plastic-free-future" target="_blank" rel="noreferrer" style="padding:16px; text-decoration:none; color:inherit">Zomato: Plastic‑Free Future</a>
+          </div>
+          <div class="muted" style="font-size:12px; margin-top:8px">
+            Evidence links: 
+            <a href="https://www.unep.org/news-and-stories/story/everything-you-need-know-about-plastic-pollution" target="_blank" rel="noreferrer">UNEP</a> · 
+            <a href="https://www.nature.com/articles/s41893-021-00720-8" target="_blank" rel="noreferrer">Nature Sustainability</a> · 
+            <a href="https://www.pib.gov.in/PressReleasePage.aspx?PRID=1943210" target="_blank" rel="noreferrer">PIB</a> · 
+            <a href="https://www.teriin.org/article/towards-circular-plastics-economy-indias-actions-beatplasticpollution" target="_blank" rel="noreferrer">TERI</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="compliance" style="background:var(--emerald-900); color:#ecfdf5">
+      <div class="container">
+        <h2 class="serif" style="font-size:38px; margin:0">Compliance you can trust</h2>
+        <div class="grid grid-cols-2" style="margin-top:18px">
+          <div class="card" style="background:#065f46aa; border-color:#047857; color:#ecfdf5; padding:18px">
+            <div style="font-weight:900">Food safety • FSSAI</div>
+            <p>We align to Packaging Regulations 2018 and Schedule‑4 FSMS—validated wash cycles, ATP swabs, audit trails, pest control & CAPA.</p>
+            <a href="https://fssai.gov.in/upload/uploadfiles/files/Compendium_Packaging_01_02_2022.pdf" target="_blank" rel="noreferrer" style="color:#bbf7d0">FSSAI Packaging →</a>
+          </div>
+          <div class="card" style="background:#065f46aa; border-color:#047857; color:#ecfdf5; padding:18px">
+            <div style="font-weight:900">Materials • BIS</div>
+            <p>Stainless steel grades conform to IS 5522 (utensils); food‑contact glass with suitable hydrolytic resistance. Mill certificates & NABL tests per batch.</p>
+            <a href="https://standardsbis.bsbedge.com/" target="_blank" rel="noreferrer" style="color:#bbf7d0">BIS catalogue →</a>
+          </div>
+          <div class="card" style="background:#065f46aa; border-color:#047857; color:#ecfdf5; padding:18px">
+            <div style="font-weight:900">EPR • Plastic packaging</div>
+            <p>If any plastic sub‑components exist (gaskets/seals), we register on CPCB’s EPR portal and report targets. Our default containers are plastic‑free.</p>
+            <a href="https://www.pib.gov.in/PressReleasePage.aspx?PRID=1943210" target="_blank" rel="noreferrer" style="color:#bbf7d0">CPCB/PIB update →</a>
+          </div>
+          <div class="card" style="background:#065f46aa; border-color:#047857; color:#ecfdf5; padding:18px">
+            <div style="font-weight:900">Privacy • DPDP</div>
+            <p>RFID/app data = personal data. We collect minimally, encrypt in transit/at rest, and retain only as long as necessary—consistent with India’s DPDP Act.</p>
+            <a href="https://www.dlapiperdataprotection.com/?c=IN&t=law" target="_blank" rel="noreferrer" style="color:#bbf7d0">DPDP overview →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="team">
+      <div class="container">
+        <h2 class="serif" style="font-size:38px; margin:0">About us</h2>
+        <p class="muted" style="margin-top:12px; max-width:800px">
+          We are students of <strong>Ramaiah Institute of Technology</strong> with a simple conviction: we are not okay with how the
+          world treats plastic like it’s disposable—and our future along with it. RERUN blends tradition and technology to eliminate
+          single‑use plastics from food delivery by 2030.
+        </p>
+        <div class="grid grid-cols-5" style="margin-top:16px">
+          <div class="card" style="padding:18px"><div style="height:64px; width:64px; border-radius:999px; background:#d1fae5; border:1px solid #a7f3d0"></div><div style="font-weight:900; margin-top:10px">Vennela Rudra Raju</div><div class="muted" style="font-size:13px">Founder & CEO</div></div>
+          <div class="card" style="padding:18px"><div style="height:64px; width:64px; border-radius:999px; background:#d1fae5; border:1px solid #a7f3d0"></div><div style="font-weight:900; margin-top:10px">Siddharth Priyatam</div><div class="muted" style="font-size:13px">Chief Marketing Officer</div></div>
+          <div class="card" style="padding:18px"><div style="height:64px; width:64px; border-radius:999px; background:#d1fae5; border:1px solid #a7f3d0"></div><div style="font-weight:900; margin-top:10px">Nishika Sahu</div><div class="muted" style="font-size:13px">Technical Head</div></div>
+          <div class="card" style="padding:18px"><div style="height:64px; width:64px; border-radius:999px; background:#d1fae5; border:1px solid #a7f3d0"></div><div style="font-weight:900; margin-top:10px">Ryan Gomez</div><div class="muted" style="font-size:13px">Chief Operations Officer</div></div>
+          <div class="card" style="padding:18px"><div style="height:64px; width:64px; border-radius:999px; background:#d1fae5; border:1px solid #a7f3d0"></div><div style="font-weight:900; margin-top:10px">Harshini</div><div class="muted" style="font-size:13px">Chief Finance Officer</div></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="request" style="background:linear-gradient(180deg,#fafaf9,white)">
+      <div class="container">
+        <h2 class="serif" style="font-size:38px; margin:0">Request our service</h2>
+        <p class="muted" style="margin-top:8px">Tell us a bit about your operations. We’ll reply with a pilot plan and economics.</p>
+        <form id="lead-form" class="card" style="padding:18px; margin-top:14px">
+          <div class="grid grid-cols-2">
+            <div><label>Full name</label><input required name="name"></div>
+            <div><label>Organisation</label><input name="org"></div>
+          </div>
+          <div class="grid grid-cols-2" style="margin-top:12px">
+            <div><label>Email</label><input type="email" required name="email"></div>
+            <div><label>Phone</label><input name="phone" type="tel"></div>
+          </div>
+          <div class="grid grid-cols-2" style="margin-top:12px">
+            <div><label>City</label><input name="city" value="Bengaluru"></div>
+            <div><label>Avg. daily orders</label>
+              <select name="orders">
+                <option>Up to 100</option><option>100–500</option><option>500–1,500</option><option>1,500+</option>
+              </select>
+            </div>
+          </div>
+          <div class="grid grid-cols-2" style="margin-top:12px">
+            <div><label>Container type</label>
+              <select name="container">
+                <option>Steel (standard)</option><option>Glass (beverages/desserts)</option><option>Both</option>
+              </select>
+            </div>
+            <div><label>Return model</label>
+              <select name="returnModel">
+                <option>Deposit refund (recommended)</option><option>Wallet hold</option><option>Corporate pooled returns</option>
+              </select>
+            </div>
+          </div>
+          <div style="margin-top:12px">
+            <label>Tell us more</label>
+            <textarea rows="4" name="notes" placeholder="Cuisines, peak hours, compliance requirements, etc."></textarea>
+          </div>
+          <div style="margin-top:12px; display:flex; gap:10px; align-items:center">
+            <button class="btn btn-primary" type="submit">Submit</button>
+            <div id="lead-success" class="success" style="display:none">Thanks! Your request was received. We’ll get back with a pilot proposal.</div>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <section id="support">
+      <div class="container">
+        <h2 class="serif" style="font-size:38px; margin:0">Support & Contact</h2>
+        <div class="grid grid-cols-2" style="margin-top:14px">
+          <div class="card" style="padding:18px">
+            <div style="font-weight:900">Contact us</div>
+            <div class="muted" style="margin-top:4px">We’re based in <strong>Bengaluru, Mathikere, First Cross Street</strong>.</div>
+            <div style="margin-top:10px; font-size:14px; display:grid; gap:6px">
+              <div>📧 <a href="mailto:rerunthecompany@gmail.com">rerunthecompany@gmail.com</a> <button class="btn btn-outline" style="padding:6px 10px; font-size:12px" onclick="copyToClipboard('rerunthecompany@gmail.com', this)">Copy</button></div>
+              <div>📞 <a href="tel:+919030226998">+91 90302 26998</a> <button class="btn btn-outline" style="padding:6px 10px; font-size:12px" onclick="copyToClipboard('+919030226998', this)">Copy</button></div>
+              <div>💬 <a href="https://wa.me/919030226998" target="_blank" rel="noreferrer">WhatsApp us</a></div>
+              <div>📍 <a href="https://maps.google.com/?q=Mathikere%20First%20Cross%20Street%20Bengaluru" target="_blank" rel="noreferrer">Open in Maps</a></div>
+            </div>
+          </div>
+
+          <div class="card" style="padding:18px">
+            <div style="font-weight:900">Report a lost or broken dabba</div>
+            <p class="muted" style="margin-top:4px">No worries—tell us what happened and we’ll sort it out.</p>
+            <form id="ticket-form" style="margin-top:10px">
+              <div class="grid grid-cols-2">
+                <div><label>Full name</label><input required name="name"></div>
+                <div><label>Email</label><input required type="email" name="email"></div>
+              </div>
+              <div class="grid grid-cols-2" style="margin-top:12px">
+                <div><label>Phone</label><input name="phone" value="9030226998"></div>
+                <div><label>Order ID</label><input name="orderId" placeholder="e.g., ZMT-1234"></div>
+              </div>
+              <div class="grid grid-cols-2" style="margin-top:12px">
+                <div><label>Container/RFID (optional)</label><input name="rfid" placeholder="e.g., RER‑A1B2C3"></div>
+                <div><label>Issue</label>
+                  <select name="issue"><option>Lost</option><option>Broken</option><option>Other</option></select>
+                </div>
+              </div>
+              <div style="margin-top:12px"><label>Describe what happened</label><textarea rows="3" name="desc"></textarea></div>
+              <div style="margin-top:12px; display:flex; gap:10px; align-items:center">
+                <button class="btn btn-primary" type="submit">Submit ticket</button>
+                <a class="btn btn-outline" href="mailto:rerunthecompany@gmail.com?subject=Lost/Broken%20Dabba%20Ticket">Email us instead</a>
+              </div>
+              <div id="ticket-success" class="success" style="display:none; margin-top:10px">
+                Ticket created: <strong id="ticket-id"></strong>. We’ll contact you soon. 
+                <button class="btn btn-outline" style="padding:6px 10px; font-size:12px; margin-left:8px" onclick="copyTicketId()">Copy ID</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- LOGIN VIEW -->
+  <main data-view="login" id="view-login">
+    <section>
+      <div class="container" style="max-width:640px">
+        <h1 class="serif" style="font-size:42px; margin:0">Vendor Login</h1>
+        <p class="muted" style="margin-top:6px">Welcome, partner. Log in to view your live container pool, transactions, and service controls.</p>
+        <form id="login-form" class="card" style="padding:18px; margin-top:12px">
+          <div><label>Your name</label><input name="name"></div>
+          <div style="margin-top:10px"><label>Organisation</label><input name="org"></div>
+          <div style="margin-top:10px"><label>Email</label><input type="email" required name="email"></div>
+          <div style="margin-top:10px"><label>Password</label><input type="password" required name="password"></div>
+          <div style="margin-top:12px; display:flex; gap:10px; align-items:center">
+            <button class="btn btn-primary" type="submit">Log in</button>
+            <a class="btn btn-outline" href="mailto:rerunthecompany@gmail.com?subject=Vendor%20Access%20Request">Need access?</a>
+          </div>
+          <div class="muted" style="font-size:12px; margin-top:8px">Demo only: no credentials are stored. Replace with real auth later.</div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- DASHBOARD VIEW -->
+  <main data-view="dashboard" id="view-dashboard">
+    <section>
+      <div class="container">
+        <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:16px">
+          <div>
+            <h1 class="serif" style="font-size:36px; margin:0">Dashboard</h1>
+            <div class="muted" id="dash-welcome" style="margin-top:4px">Signed in as <strong>Vendor User</strong> · <strong>Partner Outlet</strong></div>
+          </div>
+          <div style="display:flex; gap:8px">
+            <button class="btn btn-outline" onclick="exportCSV()">Export CSV</button>
+            <button class="btn btn-primary" onclick="logout()">Log out</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-4" style="margin-top:16px">
+          <div class="card" style="padding:16px"><div class="muted" style="font-size:13px">Total in stock</div><div id="kpi-stock" style="font-size:28px; font-weight:900; color:#047857">0</div></div>
+          <div class="card" style="padding:16px"><div class="muted" style="font-size:13px">In circulation</div><div id="kpi-circ" style="font-size:28px; font-weight:900; color:#047857">0</div></div>
+          <div class="card" style="padding:16px"><div class="muted" style="font-size:13px">Damage/loss (units)</div><div id="kpi-dmg" style="font-size:28px; font-weight:900; color:#047857">0</div></div>
+          <div class="card" style="padding:16px"><div class="muted" style="font-size:13px">Loss rate</div><div id="kpi-lossrate" style="font-size:28px; font-weight:900; color:#047857">0%</div></div>
+        </div>
+
+        <div class="card" style="margin-top:16px; overflow:auto">
+          <div style="padding:14px; font-weight:900">Container Pool</div>
+          <table id="inv-table">
+            <thead><tr><th>SKU</th><th style="text-align:right">In stock</th><th style="text-align:right">In circulation</th><th style="text-align:right">Damaged</th><th style="text-align:right">Deposit (₹)</th><th style="text-align:right">Cost/Set (₹)</th><th style="text-align:right">Actions</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+
+        <div class="grid grid-cols-3" style="margin-top:16px">
+          <div class="card" style="padding:16px"><div style="font-weight:900">Sterilisation & QA</div><div class="muted" style="font-size:14px">Validated wash cycles, ATP swabs, CAPA. SLA: 24h turn‑around.</div></div>
+          <div class="card" style="padding:16px"><div style="font-weight:900">Reverse logistics</div><div class="muted" style="font-size:14px">Door, kiosk & pooled corporate returns; deposit reconciliation.</div></div>
+          <div class="card" style="padding:16px"><div style="font-weight:900">Reporting</div><div class="muted" style="font-size:14px">Monthly FSMS reports, EPR‑ready plastic sub‑component logs.</div></div>
+        </div>
+
+        <div class="card" style="margin-top:16px; overflow:auto">
+          <div style="padding:14px; font-weight:900">Recent Transactions</div>
+          <table id="txn-table">
+            <thead><tr><th>Date</th><th>Type</th><th>SKU</th><th style="text-align:right">Qty</th><th style="text-align:right">Amount (₹)</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+
+        <div class="card" style="margin-top:16px; padding:16px">
+          <div style="font-weight:900">Add a transaction</div>
+          <form id="add-txn" style="margin-top:8px; display:grid; grid-template-columns:repeat(5, 1fr); gap:10px; align-items:end">
+            <div><label>Type</label><select name="type"><option>Dispatch</option><option>Return</option><option>Charge (loss)</option><option>Credit (deposit)</option></select></div>
+            <div><label>SKU</label><select name="sku" id="sku-select"></select></div>
+            <div><label>Qty</label><input type="number" name="qty" min="1"></div>
+            <div><label>Amount (₹)</label><input type="number" name="amount" min="0"></div>
+            <button class="btn btn-primary" type="submit">Add</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container" style="padding:26px 0; display:grid; grid-template-columns:repeat(3, 1fr); gap:18px">
+      <div>
+        <div style="font-weight:900">RERUN</div>
+        <div class="muted" style="font-size:14px">Reusable packaging for food delivery. Culture‑first. Compliance‑first.</div>
+        <div class="muted" style="font-size:12px; margin-top:6px">Bengaluru · Mathikere · First Cross Street</div>
+      </div>
+      <div style="font-size:14px">
+        <div style="font-weight:800">Company</div>
+        <div><a href="#story" onclick="goView('site')">Our Story</a></div>
+        <div><a href="#model" onclick="goView('site')">How It Works</a></div>
+        <div><a href="#impact" onclick="goView('site')">Impact & Evidence</a></div>
+        <div><a href="#compliance" onclick="goView('site')">Compliance</a></div>
+      </div>
+      <div style="font-size:14px">
+        <div style="font-weight:800">Legal</div>
+        <div><a href="https://www.unep.org/news-and-stories/story/everything-you-need-know-about-plastic-pollution" target="_blank" rel="noreferrer">UNEP plastic facts</a></div>
+        <div><a href="https://fssai.gov.in/upload/uploadfiles/files/Compendium_Packaging_01_02_2022.pdf" target="_blank" rel="noreferrer">FSSAI Packaging</a></div>
+        <div><a href="https://www.pib.gov.in/PressReleasePage.aspx?PRID=1943210" target="_blank" rel="noreferrer">CPCB/PIB on EPR</a></div>
+        <div><a href="https://www.dlapiperdataprotection.com/?c=IN&t=law" target="_blank" rel="noreferrer">DPDP (privacy)</a></div>
+      </div>
+    </div>
+    <div style="text-align:center; font-size:12px; color:var(--stone-500); padding-bottom:24px">© <span id="year"></span> RERUN. All rights reserved.</div>
+  </footer>
+
+<script>
+  // --- Basic router (view toggling) ---
+  function goView(v){
+    document.querySelectorAll('[data-view]').forEach(el => el.classList.remove('active'));
+    document.querySelector('[data-view="'+v+'"]').classList.add('active');
+    if(v==='dashboard'){ renderDashboard(); }
+    window.scrollTo({top:0, behavior:'smooth'});
+  }
+
+  // Footer year
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // Copy helper
+  function copyToClipboard(text, btn){
+    navigator.clipboard.writeText(text).then(()=>{
+      const old = btn.textContent;
+      btn.textContent = 'Copied';
+      setTimeout(()=>btn.textContent = old, 1200);
+    });
+  }
+
+  // Lead form (simulate submit)
+  document.getElementById('lead-form').addEventListener('submit', function(e){
+    e.preventDefault();
+    document.getElementById('lead-success').style.display = 'inline-block';
+    // TODO: POST to /api/lead or Formspree
+  });
+
+  // Ticket form with ID generator
+  function makeTicketId(){
+    return 'RER-' + String(Date.now()).slice(-8);
+  }
+  let lastTicketId='';
+  document.getElementById('ticket-form').addEventListener('submit', function(e){
+    e.preventDefault();
+    lastTicketId = makeTicketId();
+    document.getElementById('ticket-id').textContent = lastTicketId;
+    document.getElementById('ticket-success').style.display = 'block';
+    // Optionally: open mail client with filled content
+    // window.location.href = 'mailto:rerunthecompany@gmail.com?subject=Ticket%20'+lastTicketId;
+  });
+  function copyTicketId(){
+    if(!lastTicketId) return;
+    navigator.clipboard.writeText(lastTicketId);
+    alert('Ticket ID copied: ' + lastTicketId);
+  }
+
+  // --- Vendor demo data/state ---
+  const inventory = [
+    { sku: "Steel Round 800 ml", inStock: 320, inCirculation: 540, damaged: 4, deposit: 149, costPerSet: 229 },
+    { sku: "Steel Thali Set", inStock: 140, inCirculation: 260, damaged: 3, deposit: 249, costPerSet: 399 },
+    { sku: "Glass 350 ml (bev)", inStock: 280, inCirculation: 300, damaged: 6, deposit: 99, costPerSet: 159 },
+  ];
+  const transactions = [
+    { date: "2025-08-09", type: "Dispatch", sku: "Steel Round 800 ml", qty: 120, amount: 0 },
+    { date: "2025-08-09", type: "Return", sku: "Steel Round 800 ml", qty: 98, amount: 0 },
+    { date: "2025-08-09", type: "Charge (loss)", sku: "Glass 350 ml (bev)", qty: 3, amount: 297 },
+    { date: "2025-08-08", type: "Dispatch", sku: "Steel Thali Set", qty: 60, amount: 0 },
+    { date: "2025-08-08", type: "Return", sku: "Steel Thali Set", qty: 52, amount: 0 },
+  ];
+
+  // Login
+  document.getElementById('login-form').addEventListener('submit', function(e){
+    e.preventDefault();
+    const fd = new FormData(e.target);
+    const name = (fd.get('name')||'Vendor User');
+    const org  = (fd.get('org')||'Partner Outlet');
+    localStorage.setItem('rerun_vendor_name', name);
+    localStorage.setItem('rerun_vendor_org', org);
+    goView('dashboard');
+  });
+
+  function logout(){
+    localStorage.removeItem('rerun_vendor_name');
+    localStorage.removeItem('rerun_vendor_org');
+    goView('site');
+  }
+
+  // Render dashboard tables & KPIs
+  function renderDashboard(){
+    const name = localStorage.getItem('rerun_vendor_name') || 'Vendor User';
+    const org  = localStorage.getItem('rerun_vendor_org')  || 'Partner Outlet';
+    document.getElementById('dash-welcome').innerHTML = 'Signed in as <strong>'+name+'</strong> · <strong>'+org+'</strong>';
+
+    // KPIs
+    const totalStock = inventory.reduce((a,b)=>a+b.inStock,0);
+    const totalCirc  = inventory.reduce((a,b)=>a+b.inCirculation,0);
+    const totalDmg   = inventory.reduce((a,b)=>a+b.damaged,0);
+    const lossRate   = (totalDmg/Math.max(1,totalStock+totalCirc))*100;
+    document.getElementById('kpi-stock').textContent = totalStock;
+    document.getElementById('kpi-circ').textContent  = totalCirc;
+    document.getElementById('kpi-dmg').textContent   = totalDmg;
+    document.getElementById('kpi-lossrate').textContent = lossRate.toFixed(2)+'%';
+
+    // Inventory table
+    const tbody = document.querySelector('#inv-table tbody');
+    tbody.innerHTML = '';
+    const skuSelect = document.getElementById('sku-select');
+    skuSelect.innerHTML = '';
+    inventory.forEach(it => {
+      const tr = document.createElement('tr');
+      tr.innerHTML = '<td style="font-weight:800">'+it.sku+'</td>'
+        + '<td style="text-align:right">'+it.inStock+'</td>'
+        + '<td style="text-align:right">'+it.inCirculation+'</td>'
+        + '<td style="text-align:right">'+it.damaged+'</td>'
+        + '<td style="text-align:right">'+it.deposit+'</td>'
+        + '<td style="text-align:right">'+it.costPerSet+'</td>'
+        + '<td style="text-align:right">'
+        +   '<button class="btn btn-outline" style="padding:6px 10px" onclick="requestDispatch(\\''+it.sku+'\\',10)">Dispatch 10</button> '
+        +   '<button class="btn btn-primary" style="padding:6px 10px" onclick="registerReturn(\\''+it.sku+'\\',10)">Return 10</button>'
+        + '</td>';
+      tbody.appendChild(tr);
+      const opt = document.createElement('option'); opt.textContent = it.sku; skuSelect.appendChild(opt);
+    });
+
+    // Transactions table
+    const tBody = document.querySelector('#txn-table tbody');
+    tBody.innerHTML = '';
+    transactions.forEach(t => {
+      const tr = document.createElement('tr');
+      tr.innerHTML = '<td>'+t.date+'</td><td>'+t.type+'</td><td>'+t.sku+'</td><td style="text-align:right">'+t.qty+'</td><td style="text-align:right">'+t.amount+'</td>';
+      tBody.appendChild(tr);
+    });
+  }
+
+  // Actions
+  function addTxn(t){
+    transactions.unshift(t);
+    renderDashboard();
+  }
+  function registerReturn(sku, qty){
+    const it = inventory.find(x=>x.sku===sku);
+    if(!it) return;
+    it.inStock += qty;
+    it.inCirculation = Math.max(0, it.inCirculation - qty);
+    addTxn({date:new Date().toISOString().slice(0,10), type:'Return (manual)', sku, qty, amount:0});
+  }
+  function requestDispatch(sku, qty){
+    const it = inventory.find(x=>x.sku===sku);
+    if(!it) return;
+    it.inStock = Math.max(0, it.inStock - qty);
+    it.inCirculation += qty;
+    addTxn({date:new Date().toISOString().slice(0,10), type:'Dispatch (manual)', sku, qty, amount:0});
+  }
+
+  // Quick add transaction form
+  document.getElementById('add-txn').addEventListener('submit', function(e){
+    e.preventDefault();
+    const fd = new FormData(e.target);
+    const t = {
+      date:new Date().toISOString().slice(0,10),
+      type:String(fd.get('type')||''),
+      sku:String(fd.get('sku')||''),
+      qty:Number(fd.get('qty')||0),
+      amount:Number(fd.get('amount')||0),
+    };
+    transactions.unshift(t);
+    e.target.reset();
+    renderDashboard();
+  });
+
+  // CSV export
+  function exportCSV(){
+    const header = ['date,type,sku,qty,amount'];
+    const rows = transactions.map(t => `${t.date},${t.type},${t.sku},${t.qty},${t.amount}`);
+    const blob = new Blob([header.concat(rows).join("\\n")], {type:"text/csv;charset=utf-8;"});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = 'rerun_vendor_transactions.csv'; a.click();
+    URL.revokeObjectURL(url);
+  }
+
+  // Hash anchor navigation in site view
+  window.addEventListener('hashchange', ()=>{
+    if(document.querySelector('[data-view="site"]').classList.contains('active')){
+      const target = document.querySelector(location.hash);
+      if(target){ target.scrollIntoView({behavior:'smooth', block:'start'}); }
+    }
+  });
+</script>
+</body>
+</html>
